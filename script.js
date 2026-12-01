@@ -13,8 +13,8 @@ optionB.addEventListener("click", function(){
 
 let questions = [
     {
-        optionA: "",
-        optionB: "",
+        optionA: "abc",
+        optionB: "cde",
     },
     {   optionA: "To have a better tech skill",
         optionB: "To have a good communication skill"
@@ -70,22 +70,35 @@ let questions = [
 ];  
 
 let currentQuestion = 0;
-optionA.innerText = questions[currentQuestion].optionA;
-optionB.innerText = questions[currentQuestion].optionB;
+function showQuestion() {
 
+    optionA.innerText = questions[currentQuestion].optionA;
+    optionB.innerText = questions[currentQuestion].optionB;
+
+    result.innerText = "";
+
+    previousQuestion.disabled = currentQuestion === 0;
+    nextQuestion.disabled = currentQuestion === questions.length - 1;
+
+}
+
+showQuestion();
 nextQuestion.addEventListener("click", function() {
 
     if (currentQuestion < questions.length - 1) {
-
         currentQuestion++;
-
-        optionA.innerText = questions[currentQuestion].optionA;
-        optionB.innerText = questions[currentQuestion].optionB;
-
-        result.innerText = "";
-
+        showQuestion();
     } else {
-        result.innerText = "You have completed all questions!";
+        result.innerText = "You have completed your questions!";
+    }
+
+});
+
+previousQuestion.addEventListener("click", function() {
+
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion();
     }
 
 });
