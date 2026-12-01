@@ -1,10 +1,11 @@
 let optionA = document.getElementById("optionA");
 let optionB = document.getElementById("optionB");
+let result = document.getElementById("result")
 
 optionA.addEventListener("click", function(){
-    console.log("You selected option A")
+    result.innerHTML = "You selected Option A!"
 });
 
 optionB.addEventListener("click", function(){
-    console.log("You selected Option B")
+    result.innerHTML = "You selected Option B!"
 });
